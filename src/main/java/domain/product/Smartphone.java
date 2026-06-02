@@ -11,7 +11,7 @@ import java.util.Objects;
 public class Smartphone extends Product {
     private final String color;
     private final int batteryCapacity;
-    private final List<String> accessories;
+    private final List<SmartphoneAccessory> accessories;
 
     @Builder
     public Smartphone(
@@ -21,7 +21,7 @@ public class Smartphone extends Product {
             int availableQuantity,
             String color,
             int batteryCapacity,
-            List<String> accessories){
+            List<SmartphoneAccessory> accessories){
         super(id, name, price, availableQuantity);
 
         validateSpecification(color, batteryCapacity);
