@@ -2,6 +2,7 @@ package com.store.domain.cart;
 
 import com.store.domain.product.Product;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 public class CartItem {
@@ -34,5 +35,10 @@ public class CartItem {
             throw new IllegalArgumentException("Cannot remove more items than exist in cart");
         }
         quantity -= amount;
+    }
+
+    public BigDecimal getTotalPrice() {
+        return product.getPrice()
+                .multiply(BigDecimal.valueOf(quantity));
     }
 }
