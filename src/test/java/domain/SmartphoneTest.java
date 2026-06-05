@@ -1,6 +1,7 @@
 package domain;
 
 import domain.product.Smartphone;
+import domain.product.SmartphoneAccessory;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -21,7 +22,9 @@ public class SmartphoneTest {
                 .availableQuantity(10)
                 .color("Black")
                 .batteryCapacity(5000)
-                .accessories(List.of("Case"))
+                .accessories(List.of(
+                        SmartphoneAccessory.CASE
+                ))
                 .build();
 
         assertEquals("Black", smartphone.getColor());
