@@ -1,10 +1,12 @@
 package com.store.domain.cart;
 
 import com.store.domain.product.Product;
+import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
+@Getter
 public class CartItem {
 
     private final Product product;

@@ -1,4 +1,4 @@
-package domain;
+package domain.product;
 
 import com.store.domain.product.Computer;
 import org.junit.jupiter.api.Test;
