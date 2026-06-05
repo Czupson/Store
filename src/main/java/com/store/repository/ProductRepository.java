@@ -1,6 +1,6 @@
-package domain.repository;
+package com.store.repository;
 
-import domain.product.Product;
+import com.store.domain.product.Product;
 
 import java.util.*;
 
@@ -44,5 +44,16 @@ public class ProductRepository {
 
     public int count() {
         return products.size();
+    }
+
+    public void update(Product product) {
+        Objects.requireNonNull(product, "Product cannot be null");
+
+        if (!products.containsKey(product.getId())) {
+            throw new IllegalArgumentException(
+                    "Product with id " + product.getId() + " does not exist");
+        }
+
+        products.put(product.getId(), product);
     }
 }

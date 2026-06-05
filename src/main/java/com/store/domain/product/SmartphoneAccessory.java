@@ -1,4 +1,4 @@
-package domain.product;
+package com.store.domain.product;
 
 public enum SmartphoneAccessory {
     CASE,

@@ -1,7 +1,7 @@
 package domain;
 
-import domain.product.Smartphone;
-import domain.product.SmartphoneAccessory;
+import com.store.domain.product.Smartphone;
+import com.store.domain.product.SmartphoneAccessory;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

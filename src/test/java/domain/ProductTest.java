@@ -1,6 +1,6 @@
 package domain;
 
-import domain.product.Electronics;
+import com.store.domain.product.Electronics;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

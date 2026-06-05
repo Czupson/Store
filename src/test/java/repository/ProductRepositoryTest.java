@@ -1,8 +1,8 @@
 package repository;
 
-import domain.product.Computer;
-import domain.product.Product;
-import domain.repository.ProductRepository;
+import com.store.domain.product.Computer;
+import com.store.domain.product.Product;
+import com.store.repository.ProductRepository;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
