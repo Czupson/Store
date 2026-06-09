@@ -32,4 +32,12 @@ public class Cart {
     public boolean isEmpty() {
         return items.isEmpty();
     }
+
+    public void removeItem(CartItem item) {
+        items.remove(item);
+    }
+
+    public void clear() {
+        items.clear();
+    }
 }
