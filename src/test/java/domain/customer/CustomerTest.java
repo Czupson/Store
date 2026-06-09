@@ -13,7 +13,7 @@ public class CustomerTest {
         Customer customer = new Customer(
                 "Jan",
                 "Kowalski",
-                "jankowalski@wp.pl",
+                "jan.kowalski@gmail.com",
                 "CUST-001"
         );
 
