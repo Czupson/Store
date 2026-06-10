@@ -8,9 +8,15 @@ import com.store.exception.EmptyCartException;
 import com.store.exception.ProductNotAvailableException;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.UUID;
 
 public class OrderProcessor {
+
+    private static final ZoneId STORE_ZONE =
+            ZoneId.of("Europe/Warsaw");
+
     public Order createOrder(
             Customer customer,
             Cart cart) {
@@ -28,7 +34,8 @@ public class OrderProcessor {
                 customer,
                 cart.getItems(),
                 cart.getTotalPrice(),
-                LocalDateTime.now()
+                ZonedDateTime.now(STORE_ZONE)
+                        .toLocalDateTime()
         );
 
         updateStock(cart);
