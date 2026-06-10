@@ -4,6 +4,8 @@ import com.store.domain.cart.Cart;
 import com.store.domain.cart.CartItem;
 import com.store.domain.customer.Customer;
 import com.store.domain.order.Order;
+import com.store.exception.EmptyCartException;
+import com.store.exception.ProductNotAvailableException;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -14,10 +16,12 @@ public class OrderProcessor {
             Cart cart) {
 
         if (cart.isEmpty()) {
-            throw new IllegalArgumentException(
+            throw new EmptyCartException(
                     "Cannot create order from empty cart"
             );
         }
+
+        validateStockAvailability(cart);
 
         Order order = new Order(
                 generateOrderId(),
@@ -74,5 +78,20 @@ public class OrderProcessor {
 
     private String generateOrderId() {
         return "ORDER-" + UUID.randomUUID();
+    }
+
+    private void validateStockAvailability(Cart cart) {
+
+        for (CartItem item : cart.getItems()) {
+
+            if (item.getQuantity()
+                    > item.getProduct().getAvailableQuantity()) {
+
+                throw new ProductNotAvailableException(
+                        "Not enough stock for product: "
+                                + item.getProduct().getName()
+                );
+            }
+        }
     }
 }

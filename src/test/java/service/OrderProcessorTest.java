@@ -4,6 +4,7 @@ import com.store.domain.cart.Cart;
 import com.store.domain.customer.Customer;
 import com.store.domain.order.Order;
 import com.store.domain.product.Electronics;
+import com.store.exception.ProductNotAvailableException;
 import com.store.service.CartService;
 import com.store.service.OrderProcessor;
 import org.junit.jupiter.api.BeforeEach;
@@ -129,5 +130,32 @@ class OrderProcessorTest {
                 2
         );
         return cart;
+    }
+
+    @Test
+    void shouldThrowExceptionWhenProductIsNotAvailable() {
+
+        Electronics keyboard = Electronics.builder()
+                .id("EL-001")
+                .name("Keyboard")
+                .price(new BigDecimal("299.99"))
+                .availableQuantity(1)
+                .build();
+
+        Cart cart = new Cart();
+
+        cartService.addProductToCart(
+                cart,
+                keyboard,
+                2
+        );
+
+        assertThrows(
+                ProductNotAvailableException.class,
+                () -> orderProcessor.createOrder(
+                        createCustomer(),
+                        cart
+                )
+        );
     }
 }

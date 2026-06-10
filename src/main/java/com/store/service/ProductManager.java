@@ -1,6 +1,7 @@
 package com.store.service;
 
 import com.store.domain.product.Product;
+import com.store.exception.ProductNotFoundException;
 import com.store.repository.ProductRepository;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class ProductManager {
     public Product getProduct(String productId) {
         return productRepository.findById(productId)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new ProductNotFoundException(
                         "Product with id " + productId + " not found"));
     }
 
