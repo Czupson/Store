@@ -1,0 +1,78 @@
+package com.store.service;
+
+import com.store.domain.cart.Cart;
+import com.store.domain.cart.CartItem;
+import com.store.domain.customer.Customer;
+import com.store.domain.order.Order;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public class OrderProcessor {
+    public Order createOrder(
+            Customer customer,
+            Cart cart) {
+
+        if (cart.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Cannot create order from empty cart"
+            );
+        }
+
+        Order order = new Order(
+                generateOrderId(),
+                customer,
+                cart.getItems(),
+                cart.getTotalPrice(),
+                LocalDateTime.now()
+        );
+
+        updateStock(cart);
+
+        cart.clear();
+
+        return order;
+    }
+
+    public String generateInvoice(Order order) {
+
+        StringBuilder invoice = new StringBuilder();
+
+        invoice.append("Invoice\n");
+        invoice.append("Order ID: ")
+                .append(order.getOrderId())
+                .append("\n");
+
+        invoice.append("Customer: ")
+                .append(order.getCustomer().getFirstName())
+                .append(" ")
+                .append(order.getCustomer().getLastName())
+                .append("\n\n");
+
+        invoice.append("Items:\n");
+
+        for (CartItem item : order.getItems()) {
+            invoice.append(item.getProduct().getName())
+                    .append(" x")
+                    .append(item.getQuantity())
+                    .append("\n");
+        }
+
+        invoice.append("\nTotal: ")
+                .append(order.getTotalPrice());
+
+        return invoice.toString();
+    }
+
+    private void updateStock(Cart cart) {
+
+        for (CartItem item : cart.getItems()) {
+            item.getProduct()
+                    .removeStock(item.getQuantity());
+        }
+    }
+
+    private String generateOrderId() {
+        return "ORDER-" + UUID.randomUUID();
+    }
+}
