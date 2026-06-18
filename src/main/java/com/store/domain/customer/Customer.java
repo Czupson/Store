@@ -11,11 +11,14 @@ public class Customer {
     private final String email;
     private final String id;
 
-    public Customer(String firstName, String lastName, String email, String id) {
+    public Customer(String id,
+                    String firstName,
+                    String lastName,
+                    String email) {
+        this.id = validate(id, "Customer ID");
         this.firstName = validate(firstName, "First name");
         this.lastName = validate(lastName, "Last name");
         this.email = validate(email, "Email");
-        this.id = validate(id, "Customer ID");
     }
 
     private String validate(String value, String fieldName) {

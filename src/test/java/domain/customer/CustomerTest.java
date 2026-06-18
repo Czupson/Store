@@ -11,10 +11,10 @@ public class CustomerTest {
     void shouldCreateCustomer() {
 
         Customer customer = new Customer(
+                "CUST-001",
                 "Jan",
                 "Kowalski",
-                "jan.kowalski@gmail.com",
-                "CUST-001"
+                "jan.kowalski@gmail.com"
         );
 
         assertEquals("CUST-001", customer.getId());
@@ -28,10 +28,10 @@ public class CustomerTest {
         assertThrows(
                 NullPointerException.class,
                 () -> new Customer(
+                        null,
                         "Jan",
                         "Kowalski",
-                        "jan.kowalski@gmail.com",
-                        null
+                        "jan.kowalski@gmail.com"
                 )
         );
     }
@@ -42,10 +42,10 @@ public class CustomerTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new Customer(
+                        "CUST-001",
                         "",
                         "Kowalski",
-                        "jan.kowalski@gmail.com",
-                        "CUST-001"
+                        "jan.kowalski@gmail.com"
                 )
         );
     }
@@ -55,10 +55,10 @@ public class CustomerTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new Customer(
+                        "CUST-001",
                         "Jan",
                         "",
-                        "jan.kowalski@gmail.com",
-                        "CUST-001"
+                        "jan.kowalski@gmail.com"
                 )
         );
     }
@@ -70,10 +70,10 @@ public class CustomerTest {
                 IllegalArgumentException.class,
                 () -> new Customer(
 
+                        "CUST-001",
                         "Jan",
                         "Kowalski",
-                        "",
-                        "CUST-001"
+                        ""
                 )
         );
     }

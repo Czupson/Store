@@ -35,18 +35,36 @@ public class ConsoleMenu {
         boolean running = true;
 
         while (running) {
-            printMenu();
 
-            int choice = Integer.parseInt(scanner.nextLine());
+            try {
 
-            switch (choice) {
-                case 1 -> showProducts();
-                case 2 -> addProductToCart();
-                case 3 -> showCart();
-                case 4 -> createOrder();
-                case 5 -> running = false;
-                default -> System.out.println(
-                        "Invalid option"
+                printMenu();
+
+                int choice = Integer.parseInt(
+                        scanner.nextLine()
+                );
+
+                switch (choice) {
+                    case 1 -> showProducts();
+                    case 2 -> addProductToCart();
+                    case 3 -> showCart();
+                    case 4 -> createOrder();
+                    case 5 -> running = false;
+                    default -> System.out.println(
+                            "Invalid option"
+                    );
+                }
+
+            } catch (NumberFormatException e) {
+
+                System.out.println(
+                        "Please enter a valid number."
+                );
+
+            } catch (RuntimeException e) {
+
+                System.out.println(
+                        e.getMessage()
                 );
             }
         }
