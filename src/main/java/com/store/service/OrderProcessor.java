@@ -7,15 +7,16 @@ import com.store.domain.order.Order;
 import com.store.exception.EmptyCartException;
 import com.store.exception.ProductNotAvailableException;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.UUID;
+import com.store.util.TimeProvider;
 
 public class OrderProcessor {
 
-    private static final ZoneId STORE_ZONE =
-            ZoneId.of("Europe/Warsaw");
+    private final TimeProvider timeProvider;
+
+    public OrderProcessor() {
+        this.timeProvider = new TimeProvider();
+    }
 
     public Order createOrder(
             Customer customer,
@@ -34,8 +35,7 @@ public class OrderProcessor {
                 customer,
                 cart.getItems(),
                 cart.getTotalPrice(),
-                ZonedDateTime.now(STORE_ZONE)
-                        .toLocalDateTime()
+                timeProvider.now()
         );
 
         updateStock(cart);

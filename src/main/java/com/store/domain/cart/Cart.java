@@ -15,7 +15,6 @@ public class Cart {
 
     public void addItem(CartItem item) {
         Objects.requireNonNull(item, "Cart item cannot be null");
-
         items.add(item);
     }
 
