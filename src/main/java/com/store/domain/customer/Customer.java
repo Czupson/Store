@@ -5,6 +5,7 @@ import lombok.Getter;
 import java.util.Objects;
 
 @Getter
+// SRP: Customer stores customer data and validates its state.
 public class Customer {
     private final String firstName;
     private final String lastName;
@@ -20,7 +21,7 @@ public class Customer {
         this.lastName = validate(lastName, "Last name");
         this.email = validate(email, "Email");
     }
-
+    // DRY: common validation logic reused for all customer fields.
     private String validate(String value, String fieldName) {
 
         Objects.requireNonNull(value, fieldName + "cannot be null");

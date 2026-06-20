@@ -3,9 +3,9 @@ package com.store.repository;
 import com.store.domain.product.Product;
 
 import java.util.*;
-
+// Repository Pattern: provides CRUD operations for Product entities.
 public class ProductRepository {
-
+    // LSP: stores all Product subtypes through the Product abstraction.
     private final Map<String, Product> products = new HashMap<>();
 
     public void save(Product product) {

@@ -7,7 +7,7 @@ import com.store.domain.product.Product;
 import java.util.Objects;
 
 public class CartService {
-
+    // LSP: works with any Product subtype through the Product abstraction.
     public void addProductToCart(
             Cart cart,
             Product product,

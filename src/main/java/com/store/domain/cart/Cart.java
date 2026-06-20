@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Getter
+// SRP: Cart is responsible only for managing cart contents and calculating cart value.
 public class Cart {
 
     private final List<CartItem> items = new ArrayList<>();
@@ -17,11 +18,11 @@ public class Cart {
         Objects.requireNonNull(item, "Cart item cannot be null");
         items.add(item);
     }
-
+    // Encapsulation: returns an unmodifiable view to protect cart state.
     public List<CartItem> getItems() {
         return Collections.unmodifiableList(items);
     }
-
+    // KISS: total price is calculated directly from cart items using Stream API.
     public BigDecimal getTotalPrice() {
         return items.stream()
                 .map(CartItem::getTotalPrice)

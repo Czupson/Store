@@ -7,8 +7,9 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 @Getter
+// SRP: CartItem manages a single product entry in the cart.
 public class CartItem {
-
+    // LSP: Works with any Product subtype (Computer, Smartphone, Electronics).
     private final Product product;
     private int quantity;
 

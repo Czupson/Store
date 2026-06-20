@@ -8,9 +8,11 @@ import java.util.List;
 import java.util.Objects;
 
 @Getter
+// Builder Pattern + LSP: Smartphone extends Product and supports fluent object creation.
 public class Smartphone extends Product {
     private final String color;
     private final int batteryCapacity;
+    // Composition: Smartphone contains a collection of accessories.
     private final List<SmartphoneAccessory> accessories;
 
     @Builder
@@ -28,9 +30,10 @@ public class Smartphone extends Product {
 
         this.color = color;
         this.batteryCapacity = batteryCapacity;
+        // Encapsulation: prevents external modification of accessories.
         this.accessories = accessories == null ? List.of() : List.copyOf(accessories);
     }
-
+    // DRY: smartphone-specific validation is centralized in one method.
     private void validateSpecification(String color, int batteryCapacity){
 
         Objects.requireNonNull(color, "Color cannot be null");

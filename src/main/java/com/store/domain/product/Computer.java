@@ -7,13 +7,14 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 @Getter
+// Builder Pattern + LSP: Computer extends Product and can be created using Builder.
 public class Computer extends Product {
     private final String processor;
     private final int ram;
     private final int disk;
     private final String graphicCard;
     private final String powerSupply;
-
+    // Builder Pattern: simplifies creation of Computer objects with many attributes.
     @Builder
     public Computer (
             String id,
@@ -35,7 +36,7 @@ public class Computer extends Product {
         this.graphicCard = graphicCard;
         this.powerSupply = powerSupply;
     }
-
+    // DRY: computer specification validation is centralized in one method.
     private void validateSpecification (
             String processor,
             int ram,

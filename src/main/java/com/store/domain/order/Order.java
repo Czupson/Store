@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Getter
+// SRP: Order stores order details and guarantees a valid order state.
 public class Order {
     private final String orderId;
     private final Customer customer;
@@ -33,7 +34,7 @@ public class Order {
                 customer,
                 "Customer cannot be null"
         );
-
+        // SRP: Order stores order details and guarantees a valid order state.
         this.items = List.copyOf(
                 Objects.requireNonNull(
                         items,
@@ -50,12 +51,12 @@ public class Order {
                 orderDate,
                 "Order date cannot be null"
         );
-
+        // Business rule: an order must contain at least one item.
         if (items.isEmpty()) {
             throw new IllegalArgumentException(
                     "Order must contain at least one item");
         }
-
+        // Business rule: total order value cannot be negative.
         if (totalPrice.signum() < 0) {
             throw new IllegalArgumentException(
                     "Total price cannot be negative"

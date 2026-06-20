@@ -7,7 +7,7 @@ import com.store.domain.order.Order;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
+// SRP + OCP: adds asynchronous order processing without changing OrderProcessor.
 public class AsyncOrderProcessor {
 
     private final OrderProcessor orderProcessor;

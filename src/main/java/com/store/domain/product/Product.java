@@ -6,6 +6,8 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 @Getter
+// OCP + LSP: Product provides a common abstraction for all product types.
+// Template Base Class: Product defines common behavior shared by all product types.
 public abstract class Product {
 
     private final String id;
@@ -25,7 +27,7 @@ public abstract class Product {
         this.price = price;
         this.availableQuantity = availableQuantity;
     }
-
+    // SRP: Product manages its own stock level.
     public void addStock(int quantity) {
         validatePositiveQuantity(quantity);
         availableQuantity += quantity;
@@ -41,7 +43,7 @@ public abstract class Product {
 
         availableQuantity -= quantity;
     }
-
+    // DRY: common validation logic is centralized in the base class.
     private void validateProductData(String id,
                                      String name,
                                      BigDecimal price,

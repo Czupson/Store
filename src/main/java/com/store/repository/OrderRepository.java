@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
+// Repository Pattern: provides access to order storage.
 public class OrderRepository {
 
     private final List<Order> orders = new ArrayList<>();
@@ -16,7 +16,7 @@ public class OrderRepository {
 
         orders.add(order);
     }
-
+    // Encapsulation: returns an immutable copy of stored orders.
     public List<Order> findAll() {
         return List.copyOf(orders);
     }

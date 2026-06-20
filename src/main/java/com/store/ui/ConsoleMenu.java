@@ -15,7 +15,7 @@ import com.store.service.ProductManager;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
-
+// Facade: provides a simplified interface to the store functionality.
 public class ConsoleMenu {
     private final Scanner scanner = new Scanner(System.in);
 
@@ -81,6 +81,7 @@ public class ConsoleMenu {
     }
 
     private void showProducts() {
+        // LSP: UI works with all Product implementations through Product abstraction
         List<Product> products =
                 productManager.getAllProducts();
 
